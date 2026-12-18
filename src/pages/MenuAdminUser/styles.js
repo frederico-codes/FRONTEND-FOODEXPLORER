@@ -1,156 +1,154 @@
-import styled from 'styled-components';
-import {DEVICE_BREAKPOINTS} from "../../styles/deviceBreakpoints";
+import styled from "styled-components";
+import { DEVICE_BREAKPOINTS } from "../../styles/deviceBreakpoints";
 
-export const Container = styled.div`    
-    width: 100%;    
-    display: grid;
-    grid-template-rows: 9.4rem 17.4rem 113.43rem 7.7rem;
-    grid-template-areas:
+export const Container = styled.div`
+  width: 100%;
+  display: grid;
+  grid-template-rows: 9.4rem 17.4rem 113.43rem 7.7rem;
+  grid-template-areas:
     "header"
     "banner"
     "content"
-    "footer"; 
+    "footer";
+  .desktop-header {
+    display: none;
+  }
+  .mobile-header {
+    display: block;
+    grid-area: header;
+  }
+  .banner {
+    grid-area: banner;
+  }
+
+  @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
+    grid-template-rows: 9.4rem 46rem 184.34rem 7.7rem;
     .desktop-header {
-        display: none;
+      grid-area: header;
+      display: block;
     }
     .mobile-header {
-        display: block;
-        grid-area: header;
-    } 
-    .banner{
-        grid-area: banner;        
-    } 
-
-    @media (min-width: ${DEVICE_BREAKPOINTS.LG}) { 
-        grid-template-rows: 9.4rem 46.0rem 184.34rem 7.7rem;         
-        .desktop-header {
-            grid-area:header;
-            display: block;
-        }
-        .mobile-header {
-            grid-area: header;
-            display: none;
-        }
-        .banner{
-            grid-area: banner;
-            max-width:112.0rem;            
-            margin:2rem auto;
-        }         
-    }  
+      grid-area: header;
+      display: none;
+    }
+    .banner {
+      grid-area: banner;
+      max-width: 112rem;
+      margin: 2rem auto;
+    }
+  }
 `;
 
-export const Banner  = styled.div`
-    grid-area: banner;
-    max-width: 47.5rem;
-    margin: 0 auto;
-    position: relative;
-    padding: 0 1rem;   
-     .imgBannerDesktop {
-        display: none;
+export const Banner = styled.div`
+  grid-area: banner;
+  max-width: 47.5rem;
+  margin: 0 auto;
+  position: relative;
+  padding: 0 1rem;
+  .imgBannerDesktop {
+    display: none;
+  }
+  .imgBannerMobile {
+    display: block;
+    height: 17.4rem;
+    margin-top: 0.7rem;
+  }
+  > .textBoxDesktop {
+    display: none;
+  }
+  > .textBoxMobile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    width: 35rem;
+    height: 12rem;
+    align-items: flex-end;
+    padding-right: 2rem;
+    position: absolute;
+    z-index: -1;
+    top: 2.5rem;
+    right: -2rem;
+    border-radius: 0.8rem;
+    background: linear-gradient(180deg, #091e26 0%, #00131c 100%);
+    padding-right: 1.3rem;
+    h1 {
+      position: relative;
+      right: 2.5rem;
+      font-family: Poppins;
+      font-size: 1.8rem;
+      font-weight: 500;
+      line-height: 140%;
+    }
+    p {
+      position: relative;
+      right: 4rem;
+      font-family: Roboto;
+      font-size: 1.2rem;
+      font-weight: 400;
+      line-height: 100%;
+    }
+  }
+
+  @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
+    max-width: 112rem;
+    display: flex;
+    justify-content: center;
+    .imgBannerDesktop {
+      display: block;
+      width: 63.2rem;
+      height: 40.6rem;
+      transition: 0.5s;
+      position: relative;
+      left: -25rem;
+    }
+    .imgBannerDesktop:hover {
+      display: block;
+      transform: scale(1.1);
     }
     .imgBannerMobile {
-        display: block;
-        height:17.4rem;
-        margin-top:.7rem;         
+      display: none;
     }
-    >.textBoxDesktop{
-        display: none;
+    > .textBoxMobile {
+      display: none;
     }
-    >.textBoxMobile{
-        display:flex;
-        flex-direction:column;
-        align-items:flex-start;
-        justify-content:center;
-        width: 35.0rem;
-        height: 12.0rem;
-        align-items:flex-end;
-        padding-right:2.0rem;
-        position:absolute;
-        z-index:-1;
-        top: 2.5rem;
-        right: -2rem;        
-        border-radius: .8rem;
-        background: linear-gradient(180deg, #091E26 0%, #00131C 100%);
-        padding-right: 1.3rem;               
-        h1{
-            position:relative;
-            right:2.5rem;
-            font-family: Poppins;
-            font-size: 1.8rem;            
-            font-weight: 500;
-            line-height: 140%;
-        }
-        p{
-            position:relative;
-            right:4.0rem;
-            font-family: Roboto;
-            font-size: 1.2rem;            
-            font-weight: 400;
-            line-height: 100%; 
-        }           
+    > .textBoxDesktop {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      width: 112rem;
+      height: 26rem;
+      align-items: flex-end;
+      padding-right: 7rem;
+      position: absolute;
+      z-index: -1;
+      top: 15.2rem;
+      border-radius: 0.8rem;
+      background: linear-gradient(180deg, #091e26 0%, #00131c 100%);
+      h1 {
+        font-family: Poppins;
+        font-size: 4rem;
+        font-weight: 500;
+        line-height: 140%;
+      }
+      p {
+        font-family: Roboto;
+        font-size: 1.6rem;
+        font-weight: 400;
+        line-height: 100%;
+      }
     }
-
-    @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {      
-        max-width:112.0rem;         
-        display:flex;
-        justify-content:center;     
-        .imgBannerDesktop {
-            display: block;
-            width:63.2rem;
-            height:40.6rem;
-            transition:  0.5s ;
-            position:relative;
-            left:-25rem;
-        }
-        .imgBannerDesktop:hover {
-            display: block;
-            transform:scale(1.1);
-        }    
-        .imgBannerMobile {
-            display: none;
-        }       
-        >.textBoxMobile{
-            display: none;
-        }        
-        >.textBoxDesktop{
-            display:flex;
-            flex-direction:column;
-            align-items:flex-start;
-            justify-content:center;
-            width:112.0rem;
-            height:26.0rem;
-            align-items:flex-end;
-            padding-right:7.0rem;
-            position:absolute;
-            z-index:-1;
-            top: 15.2rem;
-            border-radius: .8rem;
-            background: linear-gradient(180deg, #091E26 0%, #00131C 100%);            
-            h1{
-                font-family: Poppins;
-                font-size: 4.0rem;
-                font-weight: 500;
-                line-height: 140%;
-            }
-            p{
-                font-family: Roboto;
-                font-size: 1.6rem;
-                font-weight: 400;
-                line-height: 100%; 
-            }            
-        }
-    }
+  }
 `;
 
-export const Content  = styled.div`         
-    grid-area:content;
-    width: 38.0rem;
-    margin:2rem auto 2rem auto; 
- 
-    @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {  
-        width:112.0rem;
-        margin:8rem auto ;
-    }
+export const Content = styled.div`
+  grid-area: content;
+  width: 38rem;
+  margin: 2rem auto 2rem auto;
+
+  @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
+    width: 112rem;
+    margin: 8rem auto;
+  }
 `;
-
-
