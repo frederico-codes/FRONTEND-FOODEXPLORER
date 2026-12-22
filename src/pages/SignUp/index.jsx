@@ -6,31 +6,59 @@ import { Input } from "../../components/Input";
 import { Button } from "../../components/Button";
 import { useNavigate } from "react-router-dom";
 import { api } from "../../services/api";
+import * as yup from "yup";
+
 
 export function SignUp() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [errors, setErrors] = useState({});
   const navigate = useNavigate();
 
-  function handleSignUp() {
-    if (!name || !email || !password) {
-      return alert("Preencha todos os campos!");
-    }
-    api
-      .post("/users", { name, email, password })
+  const schema = yup.object({
+    name: yup.string().required("Nome é obrigatório"),
 
-      .then(() => {
-        alert("Usuário cadastrado com sucesso|");
-        navigate("/");
-      })
-      .catch((error) => {
-        if (error.response) {
-          alert(error.response.data.message);
-        } else {
-          alert("Não foi possível cadastrar");
-        }
-      });
+    email: yup
+      .string()
+      .required("Email é obrigatório")
+      .email("Email inválido!"),
+
+    password: yup
+      .string()
+      .required("Senha é obrigatória")
+      .min(6, "No mínimo 6 caracteres"),
+  });
+
+
+
+  async function handleSignUp() {
+    setErrors({});
+
+    try {
+      await schema.validate({ name, email, password }, { abortEarly: false });
+
+      await api.post("/users", { name, email, password });
+
+      navigate("/");
+    } catch (error) {
+      if (error instanceof yup.ValidationError) {
+        const validationErrors = {};
+
+        error.inner.forEach((err) => {
+          validationErrors[err.path] = err.message;
+        });
+
+        setErrors(validationErrors);
+        return;
+      }
+
+      if (error.response) {
+        alert(error.response.data.message);
+      } else {
+        alert("Não foi possível cadastrar");
+      }
+    }
   }
 
   return (
@@ -50,7 +78,9 @@ export function SignUp() {
             type="text"
             onChange={(e) => setName(e.target.value)}
           />
+          {errors.name && <span className="error">{errors.name}</span>}
         </div>
+        
         <div>
           <label htmlFor="email">Email:</label>
           <Input
@@ -58,7 +88,10 @@ export function SignUp() {
             type="email"
             onChange={(e) => setEmail(e.target.value)}
           />
+          {errors.email && <span className="error">{errors.email}</span>}
         </div>
+        
+
         <div>
           <label htmlFor="password">Senha:</label>
           <Input
@@ -66,7 +99,9 @@ export function SignUp() {
             type="password"
             onChange={(e) => setPassword(e.target.value)}
           />
+          {errors.password && <span className="error">{errors.password}</span>}
         </div>
+        
         <div className="custom-buttom">
           <Button title="Criar conta" onClick={handleSignUp} />
         </div>

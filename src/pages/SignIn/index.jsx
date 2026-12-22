@@ -5,14 +5,46 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Input } from "../../components/Input";
 import { Button } from "../../components/Button";
+import * as yup from "yup";
 
 export function SignIn() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [errors, setErrors] = useState({});
   const { signIn } = useAuth();
 
-  function handleSignIn() {
-    signIn({ email, password });
+  const schema = yup.object({
+    email: yup
+      .string()
+      .required("Email é obrigatório")
+      .email("Email inválido!"),
+    password: yup
+      .string()
+      .required("Senha é obrigatória")
+      .min(6, "No mínimo 6 caracteres"),
+  });
+
+  async function handleSignIn() {
+    setErrors({});
+
+    try {
+      await schema.validate({ email, password }, { abortEarly: false });
+
+      await signIn({ email, password });
+    } catch (error) {
+      if (error instanceof yup.ValidationError) {
+        const validationErrors = {};
+
+        error.inner.forEach((err) => {
+          validationErrors[err.path] = err.message;
+        });
+
+        setErrors(validationErrors);
+        return;
+      }
+
+      alert("Não foi possível realizar o login");
+    }
   }
 
   return (
@@ -29,17 +61,21 @@ export function SignIn() {
           <label htmlFor="email">Email:</label>
           <Input
             placeholder="Exemplo: exemplo@exemplo.com.br"
+            name="email"
             type="email"
             onChange={(e) => setEmail(e.target.value)}
           />
+          {errors.email && <span className="error">{errors.email}</span>}
         </div>
         <div>
           <label htmlFor="password">Senha:</label>
           <Input
             placeholder="No mínimo 6 caracteres"
             type="password"
+            name="password"
             onChange={(e) => setPassword(e.target.value)}
           />
+          {errors.password && <span className="error">{errors.password}</span>}
         </div>
         <div className="custom-buttom">
           <Button title="Entrar" onClick={handleSignIn} />

@@ -8,6 +8,7 @@ export const Container = styled.div`
   align-items: center;
   height: 100vh;
   width: 100%;
+  position: relative;
 
   @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
     height: 100vh;
@@ -49,24 +50,21 @@ export const Form = styled.form`
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 3.2rem;
+  gap: 2rem;
   > h1 {
     display: none;
   }
   > a {
     color: ${({ theme }) => theme.COLORS.WHITE};
-    align-self: center;
-    text-align: center;
     font-family: Poppins;
     font-size: 1.4rem;
     font-weight: 500;
-    line-height: 2.4rem;
   }
   > div {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1rem;
+    gap: 0.8rem;
     width: 47.6rem;
     padding: 0 6.4rem;
     label {
@@ -101,10 +99,10 @@ export const Form = styled.form`
 
   @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
     position: absolute;
-    top: 30rem;
-    right: 46.8rem;
+    top: 15.2rem;
+    right: 40.8rem;
     padding: 6.4rem;
-    height: 54.1rem;
+    height: 80rem;
     background-color: ${({ theme }) => theme.COLORS.BACKGROUND_700};
     border-radius: 1.6rem;
     gap: 2.9rem;

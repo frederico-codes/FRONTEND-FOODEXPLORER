@@ -43,4 +43,11 @@ export default createGlobalStyle`
     filter: brightness(.9);
   }
 
+  .error{
+    color: red;
+     font-family: "Roboto", serif;
+    font-size: 12px;
+  }
+  
+
 `;

@@ -108,6 +108,7 @@ export const Container = styled.div`
         > .restaurantDish {
           width: 39rem;
           height: 39rem;
+          left: 5rem;
         }
         .salad-ingredients {
           width: 70rem;
@@ -134,6 +135,7 @@ export const Container = styled.div`
       }
     }
   }
+
 `;
 
 export const ReturnLink = styled(Link)`
@@ -178,7 +180,8 @@ export const ReturnLink = styled(Link)`
       font-weight: 700;
       line-height: 140%;
     }
-  }
+  } 
+  
 `;
 
 export const ButtonAlignmentCount = styled.div`
