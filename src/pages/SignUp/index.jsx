@@ -32,7 +32,8 @@ export function SignUp() {
 
 
 
-  async function handleSignUp() {
+  async function handleSignUp(e) {
+    e.preventDefault()
     setErrors({});
 
     try {
@@ -69,7 +70,7 @@ export function SignUp() {
           <p>food explorer</p>
         </div>
       </Header>
-      <Form>
+      <Form onSubmit={handleSignUp} noValidate>
         <h1>Crie sua conta</h1>
         <div>
           <label htmlFor="name">Seu nome:</label>
@@ -103,7 +104,7 @@ export function SignUp() {
         </div>
         
         <div className="custom-buttom">
-          <Button title="Criar conta" onClick={handleSignUp} />
+          <Button title="Criar conta" type="submit" />
         </div>
 
         <Link to="/">Já tenho uma conta</Link>

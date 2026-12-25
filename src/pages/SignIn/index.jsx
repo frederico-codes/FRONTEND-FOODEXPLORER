@@ -24,7 +24,8 @@ export function SignIn() {
       .min(6, "No mínimo 6 caracteres"),
   });
 
-  async function handleSignIn() {
+  async function handleSignIn(e) {
+    e.preventDefault()
     setErrors({});
 
     try {
@@ -55,7 +56,7 @@ export function SignIn() {
           <p>food explorer</p>
         </div>
       </Header>
-      <Form>
+      <Form onSubmit={handleSignIn} noValidate>
         <h1>Faça login</h1>
         <div>
           <label htmlFor="email">Email:</label>
@@ -78,7 +79,7 @@ export function SignIn() {
           {errors.password && <span className="error">{errors.password}</span>}
         </div>
         <div className="custom-buttom">
-          <Button title="Entrar" onClick={handleSignIn} />
+          <Button title="Entrar" type="submit" />
         </div>
 
         <Link to="/register">Criar uma conta</Link>
