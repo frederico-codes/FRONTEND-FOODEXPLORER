@@ -42,7 +42,10 @@ export function DishAdminUser() {
         <MobileHeader onOpenMenu={() => setMenuIsOpen(true)} />
       </div>
       <div className="desktop-header">
-        <DesktopHeader />
+        <DesktopHeader
+          onClick={() => navigate("/")}
+          onChange={() => navigate("/")}
+        />
       </div>
 
       <ReturnLink to="/">

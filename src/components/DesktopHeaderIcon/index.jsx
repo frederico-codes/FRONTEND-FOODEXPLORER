@@ -9,7 +9,7 @@ import { useAuth } from "../../hooks/auth";
 import { useEffect, useState } from "react";
 import { useSearch } from "../../contexts/SearchContext";
 
-export function DesktopHeaderIcon({
+export function DesktopHeaderIcon({ onClick, onChange,
   buttonIconContent,
   showButtonIcon = true,
 }) {
@@ -26,6 +26,8 @@ export function DesktopHeaderIcon({
   function handleSearchChange(e) {
     const searchValue = e.target.value;
     setSearchTerm(searchValue);
+
+    onChange?.(e);
   }
   function handleSearchClick() {
     if (location.pathname !== "/") {

@@ -9,7 +9,7 @@ import { MobileHeaderIcon } from "../../components/MobileHeaderIcon";
 import CaretLeft from "../../assets/CaretLeft.svg";
 import { SideMenu } from "../../components/SideMenu";
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { api } from "../../services/api";
 import Receipt from "../../assets/Receipt.svg";
 
@@ -18,6 +18,7 @@ export function DishCommonUser() {
   const buttonIconContent = "Pedidos (0)";
   const [data, setData] = useState(null);
   const params = useParams();
+  const navigate = useNavigate();
 
   useEffect(() => {
     async function fetchDish() {
@@ -43,6 +44,8 @@ export function DishCommonUser() {
         <DesktopHeaderIcon
           buttonIconContent={buttonIconContent}
           showIcon={true}
+          onClick={() => navigate("/")}
+          onChange={() => navigate("/")}
         />
       </div>
 

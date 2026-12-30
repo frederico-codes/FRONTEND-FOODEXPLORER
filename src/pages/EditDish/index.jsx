@@ -136,7 +136,7 @@ export function EditDish() {
         <MobileHeader onOpenMenu={() => setMenuIsOpen(true)} />
       </div>
       <div className="header-desktop">
-        <DesktopHeader />
+        <DesktopHeader onClick={() => navigate("/")} onChange={() => navigate("/")}/>
       </div>
 
       <Link to="/">

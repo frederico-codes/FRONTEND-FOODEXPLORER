@@ -20,9 +20,10 @@ export function MenuAdminUser() {
   const [dishes, setDishes] = useState([]);
   const navigate = useNavigate();
   const [menuIsOpen, setMenuIsOpen] = useState(false);
-  const { searchTerm } = useSearch();
+  const { searchTerm, setSearchTerm } = useSearch();
 
   function handleDishAdminUser(id) {
+    setSearchTerm("");
     navigate(`/dishadmin/${id}`);
   }
 

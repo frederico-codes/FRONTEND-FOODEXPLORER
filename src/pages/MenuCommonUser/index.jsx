@@ -21,9 +21,10 @@ export function MenuCommonUser() {
   const [dishes, setDishes] = useState([]);
   const [menuIsOpen, setMenuIsOpen] = useState(false);
   const navigate = useNavigate();
-  const { searchTerm } = useSearch();
+  const { searchTerm, setSearchTerm } = useSearch();
 
   function handleDishCustomerUser(id) {
+    setSearchTerm("");
     navigate(`/dishuser/${id}`);
   }
 

@@ -8,7 +8,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useSearch } from "../../contexts/SearchContext";
 
-export function DesktopHeader() {
+export function DesktopHeader({ onClick, onChange }) {
   const { signOut, user } = useAuth();
   const [isVisible, setIsVisible] = useState(false);
   const { searchTerm, setSearchTerm } = useSearch();
@@ -22,10 +22,12 @@ export function DesktopHeader() {
     navigate("/");
     signOut();
   }
-  function handleSearchChange(e) {
-    const searchValue = e.target.value;
-    setSearchTerm(searchValue);
-  }
+ function handleSearchChange(e) {
+  const searchValue = e.target.value;
+  setSearchTerm(searchValue);
+
+  onChange?.(e);
+}
   function handleSearchClick() {
     if (location.pathname !== "/") {
       navigate("/");
